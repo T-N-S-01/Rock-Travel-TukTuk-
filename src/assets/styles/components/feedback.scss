@@ -1,0 +1,17 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.feedback-section {
+  padding: $spacing-xxl 0;
+  background: $white;
+
+  .testimonial-content {
+    min-height: 180px;
+    font-size: 1rem;
+    color: $medium-black;
+  }
+
+  .testimonial-author {
+    background: $gray-light;
+  }
+}

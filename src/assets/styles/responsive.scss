@@ -1,0 +1,16 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+@include mobile {
+  .hero-section .hero-content {
+    text-align: center;
+  }
+
+  .booking-section .booking-card {
+    margin-top: $spacing-md;
+  }
+
+  .gallery-card {
+    height: 180px;
+  }
+}

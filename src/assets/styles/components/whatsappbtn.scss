@@ -1,0 +1,105 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.whatsapp-fab {
+  position: fixed;
+  right: $spacing-lg;
+  bottom: $spacing-lg;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: $spacing-sm;
+
+  .whatsapp-trigger {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    font-weight: $font-weight-semibold;
+    font-size: 0.95rem;
+    color: $white;
+    background: linear-gradient(120deg, #25d366, darken(#25d366, 12%));
+    box-shadow: 0 10px 30px rgba(#25d366, 0.4);
+    cursor: pointer;
+    transition: transform $transition-normal, box-shadow $transition-normal;
+    position: relative;
+
+    .icon {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(#25d366, 0.45);
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba($white, 0.65);
+      outline-offset: 4px;
+    }
+  }
+
+  .whatsapp-pad {
+    width: min(320px, calc(100vw - 40px));
+    padding: $spacing-md;
+    border-radius: $border-radius-lg;
+    background: rgba($dark-black, 0.9);
+    border: 1px solid rgba($white, 0.15);
+    box-shadow: 0 25px 60px rgba($dark-black, 0.55);
+    color: $white;
+    backdrop-filter: blur(12px);
+
+    .pad-title {
+      font-weight: $font-weight-semibold;
+      margin-bottom: $spacing-xs;
+    }
+
+    .pad-subtitle {
+      font-size: 0.85rem;
+      color: rgba($white, 0.75);
+      margin-bottom: $spacing-sm;
+    }
+
+    .pad-textarea {
+      width: 100%;
+      border-radius: $border-radius-md;
+      border: 1px solid rgba($white, 0.25);
+      background: rgba($white, 0.08);
+      color: $white;
+      padding: $spacing-sm;
+      margin-bottom: $spacing-sm;
+      resize: none;
+
+      &:focus {
+        outline: 2px solid rgba(#25d366, 0.8);
+        outline-offset: 2px;
+      }
+    }
+
+    .pad-send {
+      width: 100%;
+      border-radius: $border-radius-md;
+      background: #25d366;
+      border: none;
+      font-weight: $font-weight-semibold;
+      text-align: center;
+      display: inline-block;
+    }
+  }
+
+  @media (max-width: $breakpoint-md) {
+    right: $spacing-md;
+    bottom: $spacing-md;
+  }
+}

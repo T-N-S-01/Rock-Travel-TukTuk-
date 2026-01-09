@@ -1,0 +1,226 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.our-details {
+  position: relative;
+  padding: $spacing-xxl 0;
+  color: $white;
+  isolation: isolate;
+  background: $dark-black;
+  overflow: hidden;
+
+  &__overlay {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba($dark-black, 0.85), rgba($dark-black, 0.5)),
+      url('../image/heropop.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;//static bacground
+    z-index: -2;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba($dark-black, 0.6), rgba($dark-black, 0.35));
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .section-title {
+    color: $white;
+  }
+
+  .section-lead {
+    color: rgba($white, 0.85);
+    margin-bottom: $spacing-md;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xxs;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba($white, 0.35);
+    background: rgba($white, 0.12);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.65rem;
+    margin-bottom: $spacing-xs;
+  }
+
+  .assurance-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: $spacing-md;
+    display: grid;
+    gap: $spacing-xs;
+
+    li {
+      position: relative;
+      padding-left: $spacing-md;
+      color: rgba($white, 0.9);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.55rem;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: $primary-yellow;
+        box-shadow: 0 0 15px rgba($primary-yellow, 0.6);
+      }
+    }
+  }
+
+  .experience-milestones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: $spacing-sm;
+    margin-bottom: $spacing-lg;
+
+    .milestone {
+      padding: $spacing-sm;
+      border-radius: $border-radius-md;
+      border: 1px solid rgba($white, 0.25);
+      background: rgba($white, 0.08);
+      backdrop-filter: blur(6px);
+
+      strong {
+        display: block;
+        font-size: 0.9rem;
+        letter-spacing: 0.2em;
+        color: $primary-yellow;
+        margin-bottom: $spacing-xxs;
+      }
+
+      p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: rgba($white, 0.85);
+      }
+    }
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+
+    .stat-card {
+      padding: $spacing-sm;
+      border-radius: $border-radius-md;
+      border: 1px solid rgba($white, 0.25);
+      background: rgba($white, 0.08);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+
+      .stat-value {
+        font-size: 1.4rem;
+        font-weight: $font-weight-semibold;
+        display: block;
+      }
+
+      .stat-label {
+        font-size: 0.85rem;
+        color: rgba($white, 0.8);
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+  }
+
+  .experience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: $spacing-sm;
+  }
+
+  .experience-card {
+    padding: $spacing-lg;
+    border-radius: $border-radius-lg;
+    border: 1px solid rgba($white, 0.25);
+    background: rgba($white, 0.08);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(140deg, rgba($white, 0.08), rgba($white, 0));
+      pointer-events: none;
+    }
+
+    &__body {
+      position: relative;
+      z-index: 1;
+    }
+
+    h3 {
+      color: $white;
+      margin-bottom: $spacing-xs;
+      position: relative;
+      z-index: 1;
+    }
+
+    p {
+      margin-bottom: $spacing-sm;
+      color: rgba($white, 0.85);
+      position: relative;
+      z-index: 1;
+    }
+
+    &__tag {
+      display: inline-flex;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba($primary-yellow, 0.15);
+      color: $primary-yellow;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: $spacing-xs;
+      position: relative;
+      z-index: 1;
+    }
+
+    &__meta {
+      display: inline-flex;
+      align-items: center;
+      gap: $spacing-xxs;
+      font-size: 0.85rem;
+      color: rgba($white, 0.8);
+    }
+
+    &__link {
+      position: relative;
+      z-index: 1;
+      color: $primary-yellow;
+      font-weight: $font-weight-medium;
+      text-decoration: none;
+      @include transition(color, $transition-fast);
+
+      &:hover {
+        color: $white;
+      }
+    }
+  }
+
+  @media (max-width: $breakpoint-lg) {
+    padding: $spacing-xl 0;
+  }
+}

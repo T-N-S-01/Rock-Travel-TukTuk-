@@ -1,0 +1,202 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.vehicle-section {
+  padding: $spacing-xxl 0;
+
+  @include mobile {
+    padding: $spacing-xl 0;
+  }
+  background:rgba(255, 255, 255, 0.459);
+
+  .section-header {
+    text-align: center;
+    margin-bottom: $spacing-xl;
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: $font-weight-bold;
+      margin-bottom: $spacing-md;
+      
+      @include mobile {
+        font-size: 2rem;
+      }
+    }
+
+    .section-subtitle {
+      color: $gray-medium;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+
+  .vehicle-card {
+    border: none;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-md;
+    @include transition(all, $transition-normal);
+    overflow: hidden;
+    @include card-hover;
+    height: 100%;
+    transition: all 1s ease;
+
+    .vehicle-image-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vehicle-image {
+      height: 250px;
+      object-fit: cover;
+      width: 100%;
+      @include transition(transform, $transition-slow);
+    }
+
+    &:hover .vehicle-image {
+      transform: scale(1.05);
+    }
+
+    .image-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.45);
+      color: $white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      @include transition(background, $transition-fast);
+
+      &.prev {
+        left: $spacing-sm;
+      }
+
+      &.next {
+        right: $spacing-sm;
+      }
+
+      &:hover,
+      &:focus-visible {
+        background: rgba(0, 0, 0, 0.75);
+      }
+    }
+
+    .image-indicators {
+      display: flex;
+      justify-content: center;
+      gap: $spacing-xxs;
+      padding: $spacing-sm 0;
+
+      .indicator-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.6);
+        box-shadow: $shadow-sm;
+        cursor: pointer;
+        @include transition(background, $transition-fast);
+
+        &.active {
+          background: $primary-yellow;
+        }
+      }
+    }
+
+    .vehicle-features {
+      list-style: none;
+      padding: 0;
+      margin: $spacing-md 0;
+      
+      li {
+        padding: $spacing-xs 0;
+        color: $light-black;
+        
+        &::before {
+          content: '✓';
+          color: $primary-yellow;
+          font-weight: $font-weight-bold;
+          margin-right: $spacing-xs;
+        }
+      }
+    }
+
+    .vehicle-description {
+      color: $gray-dark;
+      margin-top: $spacing-xs;
+      margin-bottom: $spacing-md;
+      font-size: 0.95rem;
+    }
+
+    .vehicle-specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: $spacing-sm;
+      margin-bottom: $spacing-md;
+
+      .spec-item {
+        background: $gray-light;
+        border-radius: $border-radius-md;
+        padding: $spacing-xs $spacing-sm;
+        box-shadow: $shadow-sm;
+
+        .spec-label {
+          text-transform: uppercase;
+          font-size: 0.7rem;
+          letter-spacing: 0.05em;
+          color: $gray-medium;
+        }
+
+        .spec-value {
+          display: block;
+          font-weight: $font-weight-semibold;
+          color: $dark-black;
+        }
+      }
+    }
+
+    .vehicle-price {
+      font-size: 2rem;
+      font-weight: $font-weight-bold;
+      color: $primary-yellow;
+      margin: $spacing-md 0;
+    }
+
+    .vehicle-actions {
+      @include flex-between;
+      gap: $spacing-sm;
+      
+      .btn {
+        flex: 1;
+      }
+    }
+  }
+
+  .vehicle-filters {
+    @include flex-center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+    flex-wrap: wrap;
+    
+    .filter-btn {
+      padding: $spacing-sm $spacing-lg;
+      border: 2px solid $primary-yellow;
+      background: transparent;
+      color: $primary-yellow;
+      border-radius: $border-radius-xl;
+      @include transition(all, $transition-normal);
+      
+      &.active,
+      &:hover {
+        background: $primary-yellow;
+        color: $dark-black;
+      }
+    }
+  }
+}

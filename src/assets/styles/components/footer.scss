@@ -1,0 +1,48 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.site-footer {
+  padding: $spacing-xxl 0;
+  background-image: linear-gradient(rgba($dark-black, 0.9)), url('../image/footer.jpg');
+  background-size: cover;
+  background-position: center;
+  color: $white;
+
+  .footer-logo {
+    font-size: 1.5rem;
+    font-weight: $font-weight-bold;
+
+    span {
+      color: $primary-yellow;
+    }
+  }
+
+  h4 {
+    margin-bottom: $spacing-sm;
+    color: $primary-yellow;
+  }
+
+  .footer-links,
+  .contact-list {
+    list-style: none;
+    padding-left: 0;
+
+    li {
+      margin-bottom: $spacing-xs;
+    }
+
+    a {
+      color: $white;
+      text-decoration: none;
+
+      &:hover {
+        color: $primary-yellow;
+      }
+    }
+  }
+
+  .copyright {
+    margin-top: $spacing-sm;
+    opacity: 0.7;
+  }
+}

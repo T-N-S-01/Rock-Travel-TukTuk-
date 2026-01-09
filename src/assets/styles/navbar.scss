@@ -1,0 +1,125 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.navbar {
+  background: rgba(black, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba($white, 0.1);
+  padding: $spacing-md 0;
+  @include transition(all, $transition-slow);
+  position: fixed;
+  width: 100%;
+  z-index: 999;
+  box-shadow: 0 25px 40px rgba($dark-black, 0.2);
+  isolation: isolate;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(black, 0.1));
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    background: rgba($dark-black, 0.9);
+  }
+
+  &.scrolled {
+    background: rgba($dark-black, 0.65);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: $spacing-sm 0;
+    box-shadow: 0 25px 40px rgba($dark-black, 0.35);
+    border-color: transparent;
+
+    &::before {
+      opacity: 1;
+      background: linear-gradient(rgba(black, 0.12));
+    }
+  }
+
+  .navbar-brand {
+    font-size: 2rem;
+    font-weight: $font-weight-bold;
+    
+    .logo-text {
+      color: $white;
+    }
+    
+    .logo-accent {
+      color: $primary-yellow;
+    }
+  }
+
+  .navbar-nav {
+    .nav-item {
+      margin: 0 $spacing-xs;
+      
+      .nav-link {
+        color: $white !important;
+        font-weight: $font-weight-medium;
+        padding: $spacing-xs $spacing-sm;
+        @include transition(all, $transition-normal);
+
+        &:hover,
+        &.active {
+          color: $primary-yellow !important;
+        }
+
+        &.book-now-btn {
+          @include button-variant($primary-yellow, $dark-black, $secondary-yellow, $dark-black);
+          border-radius: $border-radius-xl;
+          padding: $spacing-xs $spacing-lg;
+          font-weight: $font-weight-semibold;
+          margin-left: $spacing-sm;
+        }
+      }
+    }
+  }
+
+  .navbar-toggler {
+    border: none;
+    color: $white;
+    padding: $spacing-xs;
+    
+    &:focus {
+      box-shadow: none;
+    }
+    
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+  }
+
+  // Mobile Styles
+  @include mobile {
+    .navbar-collapse {
+      background: rgba($dark-black, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: $border-radius-md;
+      padding: $spacing-md;
+      margin-top: $spacing-sm;
+      
+      .navbar-nav {
+        text-align: center;
+        
+        .nav-item {
+          margin: $spacing-xs 0;
+          
+          .nav-link {
+            padding: $spacing-sm;
+            
+            &.book-now-btn {
+              margin: $spacing-sm 0 0 0;
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+// Colors
+$primary-yellow: #FFD700;
+$secondary-yellow: #FFED4E;
+$dark-yellow: #E6C200;
+$dark-black: #1A1A1A;
+$light-black: #2D2D2D;
+$medium-black: #252525;
+$white: #FFFFFF;
+$gray-light: #F8F9FA;
+$gray-medium: #6C757D;
+$gray-dark: #495057;
+
+// Gradients
+$gradient-primary: linear-gradient(135deg, $primary-yellow 0%, $secondary-yellow 100%);
+$gradient-dark: linear-gradient(135deg, $dark-black 0%, $light-black 100%);
+$gradient-overlay: linear-gradient(135deg, rgba($dark-black, 0.8) 0%, rgba($dark-black, 0.6) 100%);
+
+// Typography
+$font-family-base: 'Inter', sans-serif;
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Spacing
+$spacing-xxs: 0.25rem;
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2rem;
+$spacing-xl: 3rem;
+$spacing-xxl: 5rem;
+
+// Border Radius
+$border-radius-sm: 10px;
+$border-radius-md: 15px;
+$border-radius-lg: 20px;
+$border-radius-xl: 25px;
+
+// Shadows
+$shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 10px 40px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+$shadow-xl: 0 25px 80px rgba(0, 0, 0, 0.2);
+$shadow-glow: 0 10px 30px rgba(255, 215, 0, 0.4);
+
+// Transitions
+$transition-fast: 0.2s ease-in-out;
+$transition-normal: 0.3s ease-in-out;
+$transition-slow: 0.4s ease-in-out;
+$transition-very-slow: 0.6s ease-in-out;
+
+// Breakpoints
+$breakpoint-xs: 0;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;
+
+// Z-index
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-popover: 1060;
+$z-index-tooltip: 1070;
+$z-index-toast: 1080;

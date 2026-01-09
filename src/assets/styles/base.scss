@@ -1,0 +1,209 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+// Reset and Base Styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  
+  @include mobile {
+    font-size: 14px;
+  }
+}
+
+body {
+  font-family: $font-family-base;
+  font-weight: $font-weight-normal;
+  line-height: 1.6;
+  color: $dark-black;
+  background-color: $gray-light;
+  overflow-x: hidden;
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+  font-weight: $font-weight-bold;
+  line-height: 1.2;
+  margin-bottom: $spacing-md;
+  color: $dark-black;
+}
+
+h1 {
+  font-size: 3.5rem;
+  
+  @include mobile {
+    font-size: 2.5rem;
+  }
+}
+
+h2 {
+  font-size: 2.5rem;
+  
+  @include mobile {
+    font-size: 2rem;
+  }
+}
+
+h3 {
+  font-size: 2rem;
+  
+  @include mobile {
+    font-size: 1.75rem;
+  }
+}
+
+h4 {
+  font-size: 1.5rem;
+}
+
+h5 {
+  font-size: 1.25rem;
+}
+
+h6 {
+  font-size: 1rem;
+}
+
+p {
+  margin-bottom: $spacing-md;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+a {
+  color: $primary-yellow;
+  text-decoration: none;
+  @include transition(color, $transition-fast);
+  
+  &:hover {
+    color: $secondary-yellow;
+  }
+}
+
+// Utility Classes
+.text-accent {
+  color: $primary-yellow !important;
+}
+
+.text-gradient {
+  @include text-gradient($gradient-primary);
+}
+
+.bg-accent {
+  background-color: $primary-yellow !important;
+}
+
+.bg-gradient-primary {
+  @include gradient-background($gradient-primary);
+}
+
+.bg-gradient-dark {
+  @include gradient-background($gradient-dark);
+}
+
+.rounded-sm {
+  border-radius: $border-radius-sm !important;
+}
+
+.rounded-md {
+  border-radius: $border-radius-md !important;
+}
+
+.rounded-lg {
+  border-radius: $border-radius-lg !important;
+}
+
+.rounded-xl {
+  border-radius: $border-radius-xl !important;
+}
+
+.shadow-sm {
+  box-shadow: $shadow-sm !important;
+}
+
+.shadow-md {
+  box-shadow: $shadow-md !important;
+}
+
+.shadow-lg {
+  box-shadow: $shadow-lg !important;
+}
+
+.shadow-xl {
+  box-shadow: $shadow-xl !important;
+}
+
+// Section Spacing
+.section {
+  padding: $spacing-xxl 0;
+  
+  @include mobile {
+    padding: $spacing-xl 0;
+  }
+}
+
+.section-sm {
+  padding: $spacing-xl 0;
+  
+  @include mobile {
+    padding: $spacing-lg 0;
+  }
+}
+
+.section-lg {
+  padding: 6rem 0;
+  
+  @include mobile {
+    padding: 4rem 0;
+  }
+}
+
+// Container
+.container-fluid-custom {
+  width: 100%;
+  padding-right: $spacing-md;
+  padding-left: $spacing-md;
+  margin-right: auto;
+  margin-left: auto;
+  
+  @include desktop {
+    max-width: 1320px;
+  }
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $gray-light;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $primary-yellow;
+  border-radius: 4px;
+  
+  &:hover {
+    background: $secondary-yellow;
+  }
+}
+
+// Selection
+::selection {
+  background-color: rgba($primary-yellow, 0.3);
+  color: $dark-black;
+}
+
+::-moz-selection {
+  background-color: rgba($primary-yellow, 0.3);
+  color: $dark-black;
+}

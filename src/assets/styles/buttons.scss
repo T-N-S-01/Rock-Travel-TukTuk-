@@ -1,0 +1,180 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 2rem;
+  border-radius: $border-radius-xl;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+  cursor: pointer;
+  @include transition(all, $transition-normal);
+  text-decoration: none;
+  gap: $spacing-xs;
+  position: relative;
+  overflow: hidden;
+
+  // Sizes
+  &.btn-sm {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  &.btn-lg {
+    padding: 1rem 2.5rem;
+    font-size: 1.125rem;
+  }
+
+  // Primary Button
+  &.btn-primary {
+    @include button-variant($primary-yellow, $dark-black, $secondary-yellow, $dark-black);
+  }
+
+  // Secondary Button
+  &.btn-secondary {
+    @include button-variant($dark-black, $white, $light-black, $white);
+  }
+
+  // Outline Button
+  &.btn-outline {
+    @include button-outline($primary-yellow, $primary-yellow, $dark-black);
+  }
+
+  // Outline Light Button
+  &.btn-outline-light {
+    @include button-outline($white, $white, $dark-black);
+  }
+
+  // Ghost Button
+  &.btn-ghost {
+    background: transparent;
+    color: $primary-yellow;
+    border: 2px solid transparent;
+    
+    &:hover {
+      background: rgba($primary-yellow, 0.1);
+      border-color: $primary-yellow;
+      transform: translateY(-2px);
+    }
+  }
+
+  // Gradient Button
+  &.btn-gradient {
+    @include gradient-background($gradient-primary);
+    color: $dark-black;
+    border: none;
+    
+    &:hover {
+      @include transform(translateY(-2px));
+      box-shadow: $shadow-glow;
+    }
+  }
+
+  // Icon Button
+  &.btn-icon {
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border-radius: 50%;
+    
+    &.btn-sm {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    
+    &.btn-lg {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+  }
+
+  // Loading State
+  &.btn-loading {
+    pointer-events: none;
+    opacity: 0.7;
+    
+    .btn-spinner {
+      display: inline-block;
+      width: 1rem;
+      height: 1rem;
+      border: 2px solid transparent;
+      border-top: 2px solid currentColor;
+      border-radius: 50%;
+      @include animate(spin, 1s, linear, 0s, infinite);
+    }
+  }
+
+  // Ripple Effect
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba($white, 0.7);
+    transform: scale(0);
+    @include animate(ripple, 0.6s, linear);
+    
+    @include keyframes(ripple) {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+  }
+
+  // Disabled State
+  &:disabled,
+  &.disabled {
+    opacity: 0.6;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+}
+
+// Button Groups
+.btn-group {
+  display: inline-flex;
+  gap: $spacing-sm;
+  
+  &.btn-group-vertical {
+    flex-direction: column;
+  }
+  
+  &.btn-group-full {
+    width: 100%;
+    
+    .btn {
+      flex: 1;
+    }
+  }
+}
+
+// Floating Action Button
+.btn-fab {
+  position: fixed;
+  bottom: $spacing-lg;
+  right: $spacing-lg;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  @include flex-center;
+  background: $primary-yellow;
+  color: $dark-black;
+  box-shadow: $shadow-lg;
+  z-index: $z-index-fixed;
+  @include transition(all, $transition-normal);
+  
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: $shadow-xl;
+  }
+  
+  @include mobile {
+    bottom: $spacing-md;
+    right: $spacing-md;
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+}
